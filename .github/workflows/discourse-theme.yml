@@ -324,9 +324,14 @@ jobs:
       - name: Install JS dependencies
         run: if [ -f yarn.lock ]; then yarn install --frozen-lockfile; else pnpm install --frozen-lockfile; fi
 
-      - name: Install playwright
+      - name: Prepare Chromium
         if: matrix.build_type == 'system' || matrix.build_type == 'frontend'
-        run: pnpm playwright -V && pnpm playwright install --with-deps --no-shell chromium
+        run: |
+          if bundle info mini_capybara_driver >/dev/null 2>&1; then
+            bundle exec mini_capybara_driver install chromium --headless-shell ${{ inputs.container && '--with-deps' || '' }}
+          else
+            pnpm playwright -V && pnpm playwright install --with-deps --no-shell chromium
+          fi
 
       - name: Set PARALLEL_TEST_PROCESSORS for system tests
         if: matrix.build_type == 'system'
