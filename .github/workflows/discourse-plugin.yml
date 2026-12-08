@@ -328,7 +328,7 @@ jobs:
         if: matrix.build_type == 'system' || matrix.build_type == 'frontend'
         run: |
           if bundle info mini_capybara_driver >/dev/null 2>&1; then
-            bundle exec mini_capybara_driver install chromium --headless-shell ${{ inputs.container && '--with-deps' || '' }}
+            bundle exec mini_capybara_driver install chromium --headless-shell ${{ inputs.container && !contains(fromJSON('["discourse/discourse_test:release", "discourse/discourse_test:slim-browsers"]'), inputs.container) && '--with-deps' || '' }}
           elif pnpm playwright -V; then
             pnpm playwright install --with-deps --no-shell chromium
           fi
