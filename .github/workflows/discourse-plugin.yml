@@ -438,7 +438,7 @@ jobs:
 
       - name: Plugin RSpec
         if: matrix.build_type == 'backend' && needs.check_for_tests.outputs.has_specs
-        run: bin/turbo_rspec --verbose --format documentation --exclude-pattern="*spec/system*" plugins/${{ env.PLUGIN_NAME }}/spec
+        run: bin/turbo_rspec --verbose --exclude-pattern="*spec/system*" plugins/${{ env.PLUGIN_NAME }}/spec
 
       - name: Ember Build
         if: matrix.build_type == 'system' || matrix.build_type == 'frontend'
@@ -500,7 +500,7 @@ jobs:
         if: matrix.build_type == 'system'
         env:
           CAPYBARA_DEFAULT_MAX_WAIT_TIME: 10
-        run: bin/turbo_rspec --verbose --format documentation plugins/${{ env.PLUGIN_NAME }}/spec/system
+        run: bin/turbo_rspec --verbose plugins/${{ env.PLUGIN_NAME }}/spec/system
 
       - name: Upload failed system test artifacts
         uses: actions/upload-artifact@v6

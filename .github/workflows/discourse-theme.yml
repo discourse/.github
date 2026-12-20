@@ -408,7 +408,7 @@ jobs:
         env:
           LOAD_PLUGINS: 1
         run: |
-          bin/turbo_rspec --verbose --format documentation --exclude-pattern="*spec/system*" tmp/component/spec
+          bin/turbo_rspec --verbose --exclude-pattern="*spec/system*" tmp/component/spec
         timeout-minutes: 10
 
       - name: Theme System Tests
@@ -416,7 +416,7 @@ jobs:
         env:
           CAPYBARA_DEFAULT_MAX_WAIT_TIME: 10
           LOAD_PLUGINS: 1
-        run: bin/turbo_rspec --verbose --format documentation tmp/component/spec/system
+        run: bin/turbo_rspec --verbose tmp/component/spec/system
         timeout-minutes: 10
 
       - name: Upload failed system test artifacts
