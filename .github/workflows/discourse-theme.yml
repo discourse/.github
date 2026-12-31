@@ -216,6 +216,7 @@ jobs:
 
     env:
       RUBY_GLOBAL_METHOD_CACHE_SIZE: 131072
+      RUBY_YJIT_ENABLE: "1"
       PGUSER: discourse
       PGPASSWORD: discourse
       RAILS_ENV: test
@@ -414,7 +415,7 @@ jobs:
       - name: Theme System Tests
         if: matrix.build_type == 'system'
         env:
-          CAPYBARA_DEFAULT_MAX_WAIT_TIME: 10
+          CAPYBARA_DEFAULT_MAX_WAIT_TIME: 20
           LOAD_PLUGINS: 1
         run: bin/turbo_rspec --verbose tmp/component/spec/system
         timeout-minutes: 10

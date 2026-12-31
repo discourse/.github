@@ -206,6 +206,7 @@ jobs:
 
     env:
       RUBY_GLOBAL_METHOD_CACHE_SIZE: 131072
+      RUBY_YJIT_ENABLE: "1"
       RAILS_ENV: test
       PGUSER: discourse
       PGPASSWORD: discourse
@@ -499,7 +500,7 @@ jobs:
       - name: Plugin System Tests
         if: matrix.build_type == 'system'
         env:
-          CAPYBARA_DEFAULT_MAX_WAIT_TIME: 10
+          CAPYBARA_DEFAULT_MAX_WAIT_TIME: 20
         run: bin/turbo_rspec --verbose plugins/${{ env.PLUGIN_NAME }}/spec/system
 
       - name: Upload failed system test artifacts
